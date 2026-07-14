@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: Intern
+  datasource:
+    url: jdbc:postgresql://localhost:5431/mydb?currentSchema=intern
+    username: admin
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: create-only

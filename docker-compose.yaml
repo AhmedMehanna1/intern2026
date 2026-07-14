@@ -1,0 +1,17 @@
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg15
+    container_name: intern-postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: intern
+    ports:
+      - "5440"
+    volumes:
+      - intern_postgres_data:/var/lib/postgresql/data
+    restart: always
+    network_mode: host
+
+volumes:
+  intern_postgres_data:
