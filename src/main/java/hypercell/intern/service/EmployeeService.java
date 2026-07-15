@@ -6,8 +6,8 @@ import hypercell.intern.repository.EmployeeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -27,18 +27,30 @@ public class EmployeeService {
     }
 
     public EmployeeDTO.Response findById(Long id) {
-        Optional<Employee> employee = employeeRepository.findById(id);
-        return employee
-                .map(e -> new EmployeeDTO.Response(e.getId(), e.getName(), e.getSalary()))
-                .orElseThrow(() -> new RuntimeException("Employee with id " + id + " not found"));
+//        Optional<Employee> employee = employeeRepository.findById(id);
+//        try {
+//            Thread.sleep(15000);
+//        } catch (InterruptedException e) {
+//            e.printStackTrace();
+//        }
+//        return employee
+//                .map(e -> new EmployeeDTO.Response(e.getId(), e.getName(), e.getSalary()))
+//                .orElseThrow(() -> new RuntimeException("Employee with id " + id + " not found"));
+
+        Employee employee = employeeRepository.getReferenceById(id);
+        try {
+            Thread.sleep(15000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        return new EmployeeDTO.Response(employee.getId(), employee.getName(), employee.getSalary());
     }
 
     public void delete(Long id) {
-        if (!employeeRepository.existsById(id)) {
+        int affectedRows = employeeRepository.deleteEmployeeById(id);
+        if (affectedRows == 0) {
             throw new RuntimeException("Employee with id " + id + " does not exist");
         }
-        employeeRepository.deleteById(id);
-        // TODO: deleteById returns int
     }
 
     public List<EmployeeDTO.Response> findAll() {

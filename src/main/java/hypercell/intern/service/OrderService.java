@@ -1,5 +1,7 @@
 package hypercell.intern.service;
 
+import hypercell.intern.model.Order;
+import hypercell.intern.repository.EmployeeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -7,8 +9,12 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class OrderService {
     private final NotificationService notificationService;
+    private final EmployeeRepository employeeRepository;
 
     public void place() {
+        Order order = new Order();
+        order.setEmployee(employeeRepository.getReferenceById(1L));
+        // todo: call x(order) needs employee
         throw new UnsupportedOperationException();
     }
 
