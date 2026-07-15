@@ -16,4 +16,9 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     @Modifying
     @Transactional
     int deleteEmployeeById(@Param("id") Long id);
+
+    @Query("""
+        Select e,o from Employee e left join Orders o on e.id = o.employeeId
+""")
+    List<Object[]> findEmployeesWithOrder();
 }

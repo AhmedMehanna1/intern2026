@@ -47,7 +47,12 @@ public class EmployeeController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<EmployeeDTO.Response> getAll(@RequestParam("name") String name) {
+    public List<EmployeeDTO.Response> getAll(@RequestParam(value = "name",required = false) String name) {
         return employeeService.findAll();
+    }
+    @GetMapping("/order")
+    @ResponseStatus(HttpStatus.OK)
+    public List<?> getAllWithOrders() {
+        return employeeService.findAllEmployeesWithOrders();
     }
 }

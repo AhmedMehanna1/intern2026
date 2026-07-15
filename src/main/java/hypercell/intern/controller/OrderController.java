@@ -1,14 +1,23 @@
 package hypercell.intern.controller;
 
+import hypercell.intern.model.Orders;
+import hypercell.intern.service.OrderService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/order")
+@RequiredArgsConstructor
 public class OrderController {
+    private final OrderService orderService;
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void create(@RequestBody Object requestDto) {
+    public Orders create(@RequestBody Orders requestDto) {
+        return orderService.create(requestDto);
     }
 
     @PostMapping("/{id}")
@@ -16,4 +25,13 @@ public class OrderController {
     public void delete(@PathVariable("id") Long id) {
     }
 
+    @GetMapping("/employee/{employeeId}")
+    public List<Orders> getByEmployeeID(@PathVariable("employeeId") Long id) {
+        return orderService.findByEmployeeId(id);
+    }
+
+    @GetMapping()
+    public List<Orders> getAll() {
+        return orderService.findAll();
+    }
 }

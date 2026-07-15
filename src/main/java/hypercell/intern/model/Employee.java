@@ -6,6 +6,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "employee")
 @Data
@@ -23,4 +26,12 @@ public class Employee {
 
     @Column(name = "salary", nullable = false)
     private Double salary;
+
+
+    @Column(name = "department", nullable = false)
+    private String department;
+
+
+    private transient List<Orders> orders = new ArrayList<>();
+
 }

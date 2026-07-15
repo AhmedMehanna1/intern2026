@@ -2,10 +2,14 @@ spring:
   application:
     name: Intern
   datasource:
-    url: jdbc:postgresql://localhost:5431/mydb?currentSchema=intern
-    username: admin
-    password: password
+    url: jdbc:postgresql://10.147.17.232:5433/intern26
+    username: postgres
+    password: Ah_8&^%$@
   jpa:
     show-sql: true
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
+  liquibase:
+    change-log: classpath:db/master.xml
+    default-schema: public
+    enabled: true
