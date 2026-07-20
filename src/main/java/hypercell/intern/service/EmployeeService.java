@@ -11,6 +11,7 @@ import hypercell.intern.repository.EmployeeRepository;
 import hypercell.intern.repository.OrdersRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.annotation.Order;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -24,6 +25,7 @@ import java.util.stream.Collectors;
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final OrdersRepository ordersRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public EmployeeDTO.Response create(EmployeeDTO.Request request) {
         if (request.salary() < 6000) {
@@ -33,9 +35,12 @@ public class EmployeeService {
                 .name(request.name())
                 .salary(request.salary())
                 .department(request.department())
+                .role(request.role())
+                .username(request.username())
+                .password(passwordEncoder.encode(request.password()))
                 .build();
         employeeRepository.save(employee);
-        return new EmployeeDTO.Response(employee.getId(), employee.getName(), employee.getSalary(),employee.getDepartment(), new ArrayList<>());
+        return new EmployeeDTO.Response(employee.getId(), employee.getName(), employee.getSalary(),employee.getDepartment(), new ArrayList<>(),employee.getRole(), employee.getUsername());
     }
 
     public EmployeeDTO.Response findById(Long id) {
@@ -56,7 +61,7 @@ public class EmployeeService {
 //        } catch (InterruptedException e) {
 //            e.printStackTrace();
 //        }
-        return new EmployeeDTO.Response(employee.getId(), employee.getName(), employee.getSalary(),employee.getDepartment(), orders);
+        return new EmployeeDTO.Response(employee.getId(), employee.getName(), employee.getSalary(),employee.getDepartment(), orders, employee.getRole(), employee.getUsername());
     }
 
     public void delete(Long id) {
@@ -68,7 +73,7 @@ public class EmployeeService {
 
     public List<EmployeeDTO.Response> findAll() {
         return employeeRepository.findAll().stream()
-                .map(e -> new EmployeeDTO.Response(e.getId(), e.getName(), e.getSalary(), e.getDepartment(), new ArrayList<>()))
+                .map(e -> new EmployeeDTO.Response(e.getId(), e.getName(), e.getSalary(), e.getDepartment(), new ArrayList<>(), e.getRole(), e.getUsername()))
                 .toList();
     }
 
@@ -81,7 +86,7 @@ public class EmployeeService {
             employeesHash.get(emp.getId()).getOrders().add(order);
         }
         List<EmployeeDTO.Response> employees = employeesHash.values().stream()
-                .map(e -> new EmployeeDTO.Response(e.getId(), e.getName(), e.getSalary(), e.getDepartment(), e.getOrders()))
+                .map(e -> new EmployeeDTO.Response(e.getId(), e.getName(), e.getSalary(), e.getDepartment(), e.getOrders(), e.getRole(), e.getUsername()))
                 .toList();
 //
 //        List<EmployeeDTO.Response> employees = employeeRepository.findEmployeesWithOrder()

@@ -29,5 +29,12 @@
             <column name="department" type="varchar(100)"></column>
         </addColumn>
     </changeSet>
+    <changeSet id="01-emplyee-3" author="AhmedAbdelraouf">
+        <addColumn tableName="employee">
+            <column name="username" type="varchar(100)"></column>
+            <column name="password" type="varchar(255)"></column>
+            <column name="role" type="varchar(100)"></column>
+        </addColumn>
+    </changeSet>
 
 </databaseChangeLog>
